@@ -14,7 +14,7 @@ Calls, music, timers, downloads and Live Updates from any app, in a black pill a
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-UI-4285F4?logo=jetpackcompose&logoColor=white)
 ![No ads](https://img.shields.io/badge/ads-none-lightgrey)
 
-[Features](#-features) · [Install](#-install) · [Build](#%EF%B8%8F-build-from-source) · [Author](#-author)
+[Website](https://shatheitguy.github.io/island-android/) · [Features](#-features) · [Install](#-install) · [Build](#%EF%B8%8F-build-from-source) · [Author](#-author)
 
 </div>
 
