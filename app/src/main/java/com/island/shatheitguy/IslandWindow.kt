@@ -186,7 +186,9 @@ object IslandWindow {
         val prefs = IslandPrefs.get(ctx)
         val d = LocalDensity.current
         val holeW = with(d) { hole.width().toDp() }
-        val pillH = (with(d) { hole.height().toDp() } + 8.dp + prefs.dh.dp).coerceIn(24.dp, 48.dp)
+        // Just a little taller than the camera hole, never taller than the status bar's icons, so it
+        // doesn't cover them. Some phones report a camera area as tall as the whole status bar.
+        val pillH = (minOf(with(d) { hole.height().toDp() } + 6.dp, 30.dp) + prefs.dh.dp).coerceIn(24.dp, 40.dp)
         val offset = with(d) { kotlin.math.abs(hole.centerX() - screenW / 2).toDp() } + kotlin.math.abs(prefs.dx).dp
         val cardW = with(d) { screenW.toDp() } - 20.dp - offset * 2
         val main = all.first()
@@ -215,7 +217,7 @@ object IslandWindow {
                             Modifier.size(pillH).clip(RoundedCornerShape(pillH / 2)).background(Color.Black)
                                 .pointerInput(second.key) { detectTapGestures(onTap = { open = second.key }) },
                             contentAlignment = Alignment.Center,
-                        ) { Small(second, pillH - 10.dp) }
+                        ) { Small(second, minOf(pillH - 10.dp, 18.dp)) }
                     }
                 }
             }
@@ -224,7 +226,15 @@ object IslandWindow {
 
     @Composable
     private fun Pill(item: LiveItem, holeW: Dp, h: Dp) {
-        val side = if (item.kind == Kind.Media) 40.dp else 50.dp
+        // Room for what goes on each side of the camera: an icon on the left, a short bit of text
+        // (a call or timer clock) on the right.
+        val side = when (item.kind) {
+            Kind.Media -> 34.dp
+            Kind.Call, Kind.Timer, Kind.IncomingCall -> 46.dp
+            Kind.Live -> if (item.chip != null || item.chrono) 50.dp else 34.dp
+            Kind.Progress -> 34.dp
+        }
+        val icon = minOf(h - 10.dp, 18.dp)
         Row(
             Modifier.width(holeW + 8.dp + side * 2).height(h).clip(RoundedCornerShape(h / 2)).background(Color.Black)
                 .pointerInput(item.key) {
@@ -233,12 +243,12 @@ object IslandWindow {
                         onLongPress = { send(item.content) },
                     )
                 }
-                .padding(horizontal = 9.dp),
+                .padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) { Left(item, h - 12.dp) }
+            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) { Left(item, icon) }
             Spacer(Modifier.width(holeW + 2.dp))
-            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) { Right(item, h - 12.dp) }
+            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) { Right(item, icon) }
         }
     }
 

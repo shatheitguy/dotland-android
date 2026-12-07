@@ -48,13 +48,7 @@ private val Dim = Color.White.copy(alpha = 0.6f)
 @Composable
 internal fun Left(item: LiveItem, h: Dp) {
     when (item.kind) {
-        Kind.IncomingCall, Kind.Call -> Row(verticalAlignment = Alignment.CenterVertically) {
-            Glyph(Glyphs.Phone, Green, h * 0.85f)
-            if (item.kind == Kind.Call) {
-                Spacer(Modifier.width(3.dp))
-                Small(clock(item), Green)
-            }
-        }
+        Kind.IncomingCall, Kind.Call -> Glyph(Glyphs.Phone, Green, h * 0.9f)
         Kind.Timer -> Glyph(Glyphs.Timer, Orange, h * 0.9f)
         Kind.Media -> Art(item, h)
         else -> AppIcon(item.pkg, h)
@@ -65,9 +59,9 @@ internal fun Left(item: LiveItem, h: Dp) {
 internal fun Right(item: LiveItem, h: Dp) {
     when (item.kind) {
         Kind.IncomingCall -> Small("Call", Green)
-        Kind.Call -> Wave(Green, h)
+        Kind.Call -> Small(clock(item), Green)
         Kind.Timer -> Small(clock(item), Orange)
-        Kind.Media -> Wave(Color.White, h)
+        Kind.Media -> Wave(Color.White, h * 0.8f)
         Kind.Progress -> Ring(item.progress, h)
         Kind.Live -> if (item.chip != null) Small(item.chip, Color.White) else if (item.chrono) Small(clock(item), Color.White) else Ring(null, h)
     }
@@ -232,7 +226,7 @@ private fun Round(glyph: Glyphs, bg: Color, size: Dp, fg: Color = Color.White, o
 
 @Composable
 private fun Small(text: String, color: Color) {
-    Text(text, color = color, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
+    Text(text, color = color, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
 }
 
 private fun callGlyph(label: String) = when {
@@ -285,7 +279,7 @@ private fun Wave(color: Color, h: Dp) {
         0f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(900, easing = androidx.compose.animation.core.LinearEasing)),
         label = "p",
     )
-    Canvas(Modifier.size(width = h * 1.4f, height = h)) {
+    Canvas(Modifier.size(width = h * 1.25f, height = h)) {
         val n = 5
         val bw = size.width / (n * 1.9f)
         val gap = (size.width - n * bw) / (n - 1)
