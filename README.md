@@ -7,14 +7,14 @@
 **A live pill around your camera.**<br>
 Calls, music, timers, downloads and Live Updates from any app, in a black pill around your front camera. Tap it to open a card with the buttons you need: mute, speaker and end for calls, play and skip for music. Dot Land has no app icon: it runs quietly in the background.
 
-[![Latest release](https://img.shields.io/github/v/release/shatheitguy/island-android?style=for-the-badge&label=Download&color=30d158)](https://github.com/shatheitguy/island-android/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/shatheitguy/dotland-android?style=for-the-badge&label=Download&color=30d158)](https://github.com/shatheitguy/dotland-android/releases/latest)
 [![Android 11+](https://img.shields.io/badge/Android-11%2B-34A853?style=for-the-badge&logo=android&logoColor=white)](#-install)
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-UI-4285F4?logo=jetpackcompose&logoColor=white)
 ![No ads](https://img.shields.io/badge/ads-none-lightgrey)
 
-[Website](https://shatheitguy.github.io/island-android/) · [Features](#-features) · [Install](#-install) · [Build](#%EF%B8%8F-build-from-source) · [Author](#-author)
+[Website](https://shatheitguy.github.io/dotland-android/) · [Features](#-features) · [Install](#-install) · [Build](#%EF%B8%8F-build-from-source) · [Author](#-author)
 
 </div>
 
@@ -53,7 +53,7 @@ No accounts, no ads, no analytics. Dot Land reads notifications on your phone to
 
 ## 📥 Install
 
-1. **Download**: Get `Island.apk` from the [latest release](https://github.com/shatheitguy/island-android/releases/latest).
+1. **Download**: Get `DotLand.apk` from the [latest release](https://github.com/shatheitguy/dotland-android/releases/latest).
 2. **Install**: Open the file on your phone. If Android asks, allow installing from this source.
 3. **Set up**: Dot Land has no icon, so add the **Dot Land** tile to Quick Settings (edit the tiles and drag it in), then tap it. Turn on **Notification Access** and **Display Over Other Apps**.
 
@@ -64,8 +64,8 @@ No accounts, no ads, no analytics. Dot Land reads notifications on your phone to
 You need JDK 17 and the Android SDK (platform 35).
 
 ```bash
-git clone https://github.com/shatheitguy/island-android.git
-cd island-android
+git clone https://github.com/shatheitguy/dotland-android.git
+cd dotland-android
 echo "sdk.dir=/path/to/Android/Sdk" > local.properties
 ./gradlew assembleRelease
 ```

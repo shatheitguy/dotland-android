@@ -120,7 +120,7 @@ object Updater {
     /** Each app has its own GitHub repository, releases and website. */
     fun repo(pkg: String) = when (pkg) {
         MESSAGES_PKG -> "shatheitguy/messages-android"
-        ISLAND_PKG -> "shatheitguy/island-android"
+        ISLAND_PKG -> "shatheitguy/dotland-android"
         FILES_PKG -> "shatheitguy/files-android"
         else -> "shatheitguy/photos-android"
     }
@@ -129,7 +129,7 @@ object Updater {
 
     fun assetName(pkg: String) = when (pkg) {
         MESSAGES_PKG -> "Messages.apk"
-        ISLAND_PKG -> "Island.apk"
+        ISLAND_PKG -> "DotLand.apk"
         FILES_PKG -> "Files.apk"
         else -> "Photos.apk"
     }
@@ -142,7 +142,7 @@ object Updater {
             connectTimeout = 15_000
             readTimeout = 30_000
             instanceFollowRedirects = true
-            setRequestProperty("User-Agent", "IslandAndroid-Updater")
+            setRequestProperty("User-Agent", "DotLandAndroid-Updater")
             setRequestProperty("Accept", "application/vnd.github+json")
         }
 
