@@ -112,7 +112,7 @@ class IslandService : NotificationListenerService() {
 
     private fun channel(): NotificationManager? {
         val nm = getSystemService(NotificationManager::class.java) ?: return null
-        nm.createNotificationChannel(NotificationChannel(Ch, "Island", NotificationManager.IMPORTANCE_DEFAULT))
+        nm.createNotificationChannel(NotificationChannel(Ch, "Dot Land", NotificationManager.IMPORTANCE_DEFAULT))
         return nm
     }
 
@@ -127,7 +127,7 @@ class IslandService : NotificationListenerService() {
             nm.notify(
                 NoteOverlay,
                 Notification.Builder(this, Ch).setSmallIcon(R.drawable.ic_stat_app)
-                    .setContentTitle("Let Island show over apps")
+                    .setContentTitle("Let Dot Land show over apps")
                     .setContentText("Tap and turn on Display over other apps, so the island can appear around the camera.")
                     .setContentIntent(open).setAutoCancel(true).build(),
             )
@@ -150,7 +150,7 @@ class IslandService : NotificationListenerService() {
             nm.notify(
                 NoteUpdate,
                 Notification.Builder(this, Ch).setSmallIcon(R.drawable.ic_stat_app)
-                    .setContentTitle("Island ${r.version} is available")
+                    .setContentTitle("Dot Land ${r.version} is available")
                     .setContentText("Tap to update.")
                     .setContentIntent(open).setAutoCancel(true).build(),
             )

@@ -87,7 +87,7 @@ private fun Page(resumed: Int) {
                         Text("▮▮▮", color = Color(0xFF30D158), fontSize = 11.sp)
                     }
                     Spacer(Modifier.height(14.dp))
-                    Text("Island", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = c.label)
+                    Text("Dot Land", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = c.label)
                     Text(
                         "Calls, music, timers and progress from any app, around your front camera.",
                         fontSize = 15.sp, color = c.secondary, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 36.dp, vertical = 4.dp),
@@ -95,7 +95,7 @@ private fun Page(resumed: Int) {
                 }
             }
             item {
-                SettingsGroup(header = "Setup", footer = "Island reads what apps show in their notifications to know what's going on. It never sends anything anywhere.") {
+                SettingsGroup(header = "Setup", footer = "Dot Land reads what apps show in their notifications to know what's going on. It never sends anything anywhere.") {
                     SettingsRow("Notification Access", value = if (access) "On" else "Turn On", chevron = !access) {
                         open(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
                     }
@@ -113,8 +113,8 @@ private fun Page(resumed: Int) {
                 }
             }
             item {
-                SettingsGroup(footer = "You can also turn Island on and off from Quick Settings: add the Island tile. Long-press the tile to come back here.") {
-                    SettingsToggle("Island", prefs.on, last = true) { prefs.on = it; IslandService.instance?.refresh() }
+                SettingsGroup(footer = "You can also turn Dot Land on and off from Quick Settings: add the Dot Land tile. Long-press the tile to come back here.") {
+                    SettingsToggle("Dot Land", prefs.on, last = true) { prefs.on = it; IslandService.instance?.refresh() }
                 }
             }
             item {
@@ -137,7 +137,7 @@ private fun Page(resumed: Int) {
                     }
                 }
             }
-            commonSettings("Island", AppPrefs.get(ctx))
+            commonSettings("Dot Land", AppPrefs.get(ctx))
             item {
                 Text(
                     "Made by Sharqan Ahamed", fontSize = 13.sp, color = c.secondary,
@@ -145,7 +145,7 @@ private fun Page(resumed: Int) {
                 )
             }
         }
-        AutoUpdatePrompt("Island")
+        AutoUpdatePrompt("Dot Land")
     }
 }
 

@@ -155,7 +155,7 @@ object IslandWindow {
             x = hole.centerX() - screenW / 2 + (prefs.dx * dp).toInt()
             y = (hole.top - pad + (prefs.dy * dp).toInt()).coerceAtLeast(0)
             layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-            title = "Island"
+            title = "Dot Land"
         }
         if (runCatching { wm.addView(frame, lp) }.isSuccess) { root = frame; owner = o } else o.destroy()
     }
